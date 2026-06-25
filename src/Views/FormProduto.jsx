@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import { ProdutoModel } from '../Model/produtoModel';
+import { ProdutoModel } from '../Models/ProdutoModel';
 
 export function FormProduto({aoCadastrar}){
     const [nome, setNome] = useState('');
@@ -13,29 +13,30 @@ export function FormProduto({aoCadastrar}){
             alert("Por favor, digite todos os campos do produto!");
             return;
         }
-    }
 
-    const idUnico = Date.now();
-    const produtoFormatado = ProdutoModel.criar(idUnico, nome, marca, preco);
+        const idUnico = Date.now();
+        const produtoFormatado = ProdutoModel.criar(idUnico, nome, marca, preco);
 
-    aoCadastrar(produtoFormatado);
+        aoCadastrar(produtoFormatado);
 
-    setNome('');
-    setNome('');
-    setNome('');
+        setNome('');
+        setMarca('');
+        setPreco('');
+    };
 
-};
+    
+
 
 return(
     <form onSubmit={enviarFormulario} className="bloco-formulario">
         <h3>Cadastrar Novo Produto</h3>
         <input type="text"
-            placeholder="Nome do produto (ex.: Macarrão)"
+            placeholder="Nome do produto (ex.: bolinho de chocolate)"
             value={nome}
             onChange={(e) => setNome(e.target.value)}
         />
         <input type="text"
-            placeholder="Marca (ex.: Dona Benta)"
+            placeholder="Marca (ex.: Ana Maria)"
             value={marca}
             onChange={(e) => setMarca(e.target.value)}
         />
@@ -48,3 +49,4 @@ return(
         <button type='submit' className='btn-verde'>❇️ Cadastrar produto</button>
     </form>
 );
+};

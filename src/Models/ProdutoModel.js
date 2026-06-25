@@ -1,5 +1,5 @@
 export const ProdutoModel = {
-    criar: (id, nomee, marca, preco) => {
+    criar: (id, nome, marca, preco) => {
         return {
             id: id,
             nome: nome,

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { FormProduto } from './View/FormProduto';
-import { ListaProdutos } from './View/ListaProdutos';
+import { FormProduto } from './Views/FormProduto';
+import { ListaProdutos } from './Views/ListaProdutos';
 import { ProdutoController } from './Controller/ProdutoController';
 
 export default function App() {
@@ -33,7 +33,7 @@ export default function App() {
 
     return (
     <div className="container-app">
-        <h1 className="titulo-principal">Cantinho do Atacado</h1>
+        <h1 className="titulo-principal">Padaria do chico  🥖🍞</h1>
         <p className="subtitulo-principal">Cadastro de Produtos</p>
 
         <FormProduto aoCadastrar={handleCadastrar}/>
@@ -51,5 +51,4 @@ export default function App() {
         <ListaProdutos produtos={produtos} aoDeletar={handleDeletar}/>
     </div>
 );
-
 }
